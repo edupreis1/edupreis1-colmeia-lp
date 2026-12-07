@@ -27,6 +27,8 @@ img,video{max-width:100%}
 body{margin:0;background:#FBF8F3}
 a{color:#2A2320}a:hover{color:#000}
 h1,h2,h3{font-family:'Fraunces',serif;font-variation-settings:'SOFT' 100}
+h1,h2,h3{text-wrap:balance}p,figcaption,summary{text-wrap:pretty}
+.btn,summary{-webkit-tap-highlight-color:transparent}
 :root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
 .btn{transition:transform 160ms var(--ease-out),background-color 200ms ease}
 .btn:active{transform:scale(0.97)}
@@ -41,7 +43,12 @@ details[open] .answer{animation:rise 200ms var(--ease-out)}
 @media (prefers-reduced-motion:reduce){.rise,details[open] .answer{animation:fade 200ms ease both}.bee{animation:none;offset-distance:100%}.plus{transition:none}}
 @keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:640px){h1{font-size:42px!important}h2{font-size:34px!important}section,footer{padding-top:56px!important;padding-bottom:56px!important}.navlink{display:none}header{flex-wrap:nowrap!important}.hero-art{height:380px!important}.hex-accent{display:none}}
+@media (max-width:640px){h1{font-size:42px!important}h2{font-size:34px!important}section,footer{padding-top:56px!important;padding-bottom:56px!important}.navlink{display:none}header{flex-wrap:nowrap!important}.hero-art{height:380px!important}.hex-accent{display:none}.tag{font-size:14px!important}body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+.zap-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:none;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background-color:#2A2320;color:#FBF8F3;font-family:Figtree,sans-serif;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 8px 24px rgba(42,35,32,.28);transform:translateY(calc(100% + 24px));transition:transform 180ms var(--ease-out),background-color 200ms ease;-webkit-tap-highlight-color:transparent}
+.zap-bar.on{transform:translateY(0);transition:transform 260ms cubic-bezier(0.32,0.72,0,1)}
+.zap-bar:active{transform:translateY(0) scale(0.97);transition:transform 160ms var(--ease-out)}
+@media (max-width:640px){.zap-bar{display:flex}}
+@media (prefers-reduced-motion:reduce){.zap-bar{transform:none;opacity:0;pointer-events:none;transition:opacity 200ms ease}.zap-bar.on{transform:none;opacity:1;pointer-events:auto}}
 @media (max-width:640px){.gal{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:6vw;margin:0 -6vw;padding:0 6vw 8px;scrollbar-width:none;overscroll-behavior-x:contain}.gal::-webkit-scrollbar{display:none}.gal-item{flex:0 0 82%!important;scroll-snap-align:start}.gal-item img{height:300px!important}}
 </style>
 </head>
@@ -60,10 +67,10 @@ details[open] .answer{animation:rise 200ms var(--ease-out)}
 
 <section id="topo" style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 40px 6% 88px;">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
-<div class="rise" style="align-self: flex-start; padding: 8px 14px; background: #F2B33E; font-weight: 700; font-size: 15px; box-shadow: 2px 3px 0 #2A2320; rotate: -2deg;">Matrícula 2027 com 70% de desconto até 31/12</div>
+<div class="rise tag" style="align-self: flex-start; padding: 8px 14px; background: #F2B33E; font-weight: 700; font-size: 15px; box-shadow: 2px 3px 0 #2A2320; rotate: -2deg;">Matrícula 2027 com 70% de desconto até 31/12</div>
 <h1 class="rise" style="animation-delay: 60ms; margin: 0; font-size: 64px; line-height: 1.02; font-weight: 650; letter-spacing: -0.01em;">Seu filho não é mais um entre <span style="position: relative; white-space: nowrap;">40.<svg aria-hidden="true" viewBox="0 0 120 14" preserveAspectRatio="none" style="position: absolute; left: -4px; bottom: -6px; width: calc(100% + 8px); height: 14px;"><path d="M2 9 C 30 2, 70 2, 118 8" fill="none" stroke="#F2B33E" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
 <p class="rise" style="animation-delay: 110ms; margin: 0; max-width: 520px; font-size: 20px; line-height: 1.55; color: #4F453E;">Escola de educação infantil em Osasco, de 6 meses a 6 anos. Turmas pequenas, horário que cabe na rotina de quem trabalha e o Sistema de Ensino Conquista.</p>
-<div class="rise" style="animation-delay: 150ms; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;">
+<div class="rise" id="hero-cta" style="animation-delay: 150ms; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;">
 <a class="btn btn-ink" href="https://wa.me/551145655210?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 14px; background-color: #2A2320; color: #FBF8F3; text-decoration: none; font-weight: 700; font-size: 17px;">Agendar uma visita</a>
 <a href="https://www.google.com/maps/search/Col%C3%A9gio+Colmeia+do+Saber+Osasco" style="font-weight: 600; font-size: 16px;">Nota 5,0 no Google · 13 avaliações</a>
 </div>
@@ -165,11 +172,11 @@ details[open] .answer{animation:rise 200ms var(--ease-out)}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #4A3F38; font-size: 14px; color: #BCAF9E;">
 <div style="display: flex; align-items: center; gap: 12px;"><img src="logo-colmeia.png" alt="" loading="lazy" style="width: 44px; height: 44px;"><span>Colégio Colmeia do Saber · Educação infantil com o Sistema de Ensino Conquista</span></div>
-<span>colegiocolmeiadosaber.com.br</span>
 </div>
 </footer>
 
 </div>
+<a class="zap-bar" href="https://wa.me/551145655210?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita" aria-hidden="true" tabindex="-1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Agendar visita pelo WhatsApp</a>
 <script>
 (function(){
   var v=document.getElementById('video-mayara'),b=document.getElementById('som-mayara'),l=document.getElementById('som-label');
@@ -188,6 +195,16 @@ details[open] .answer{animation:rise 200ms var(--ease-out)}
     l.textContent=on?'Tirar o som':'Ouvir a Mayara';
     b.setAttribute('aria-pressed',on?'true':'false');
   });
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.zap-bar'),cta=document.getElementById('hero-cta'),foot=document.getElementById('onde');
+  if(!bar||!cta||!foot||!('IntersectionObserver' in window))return;
+  var pastHero=false,atFoot=false;
+  function set(){var on=pastHero&&!atFoot;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.tabIndex=on?0:-1;}
+  new IntersectionObserver(function(es){var e=es[0];pastHero=!e.isIntersecting&&e.boundingClientRect.top<0;set();}).observe(cta);
+  new IntersectionObserver(function(es){atFoot=es[0].isIntersecting;set();}).observe(foot);
 })();
 </script>
 </body>
