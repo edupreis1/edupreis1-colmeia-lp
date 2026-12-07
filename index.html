@@ -42,6 +42,7 @@ details[open] .answer{animation:rise 200ms var(--ease-out)}
 @keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:640px){h1{font-size:42px!important}h2{font-size:34px!important}section,footer{padding-top:56px!important;padding-bottom:56px!important}.navlink{display:none}header{flex-wrap:nowrap!important}.hero-art{height:380px!important}.hex-accent{display:none}}
+@media (max-width:640px){.gal{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:6vw;margin:0 -6vw;padding:0 6vw 8px;scrollbar-width:none;overscroll-behavior-x:contain}.gal::-webkit-scrollbar{display:none}.gal-item{flex:0 0 82%!important;scroll-snap-align:start}.gal-item img{height:300px!important}}
 </style>
 </head>
 <body>
@@ -91,10 +92,10 @@ details[open] .answer{animation:rise 200ms var(--ease-out)}
 
 <section id="escola" style="padding: 88px 6% 24px; display: flex; flex-direction: column; gap: 28px;">
 <h2 style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 600;">A escola por dentro</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 16px;">
-<figure style="flex: 2 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;"><img loading="lazy" src="galeria-patio.jpg" alt="Corredor da escola com vista para o parque e o gramado" style="width: 100%; height: 420px; object-fit: cover; border-radius: 6px; display: block;"><figcaption style="font-size: 15px; font-weight: 600;">Pátio e parque</figcaption></figure>
-<figure style="flex: 1 1 260px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;"><img loading="lazy" src="galeria-sala.jpg" alt="Sala de aula com mesas e cadeiras coloridas" style="width: 100%; height: 420px; object-fit: cover; object-position: 50% 90%; border-radius: 6px; display: block;"><figcaption style="font-size: 15px; font-weight: 600;">Sala de aula</figcaption></figure>
-<figure style="flex: 1 1 260px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;"><img loading="lazy" src="conquista.jpg" alt="Livros e kits do Sistema de Ensino Conquista" style="width: 100%; height: 420px; object-fit: contain; background: #FFFFFF; border-radius: 6px; display: block;"><figcaption style="font-size: 15px; font-weight: 600;">Sistema de Ensino Conquista</figcaption></figure>
+<div class="gal" style="display: flex; flex-wrap: wrap; gap: 16px;">
+<figure class="gal-item" style="flex: 2 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;"><img loading="lazy" src="galeria-patio.jpg" alt="Corredor da escola com vista para o parque e o gramado" style="width: 100%; height: 420px; object-fit: cover; border-radius: 6px; display: block;"><figcaption style="font-size: 15px; font-weight: 600;">Pátio e parque</figcaption></figure>
+<figure class="gal-item" style="flex: 1 1 260px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;"><img loading="lazy" src="galeria-sala.jpg" alt="Sala de aula com mesas e cadeiras coloridas" style="width: 100%; height: 420px; object-fit: cover; object-position: 50% 60%; border-radius: 6px; display: block;"><figcaption style="font-size: 15px; font-weight: 600;">Sala de aula</figcaption></figure>
+<figure class="gal-item" style="flex: 1 1 260px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;"><img loading="lazy" src="conquista.jpg" alt="Livros e kits do Sistema de Ensino Conquista" style="width: 100%; height: 420px; object-fit: contain; background: #FFFFFF; border-radius: 6px; display: block;"><figcaption style="font-size: 15px; font-weight: 600;">Sistema de Ensino Conquista</figcaption></figure>
 </div>
 </section>
 
